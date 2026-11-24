@@ -1,0 +1,14 @@
+*.iml
+.gradle/
+/local.properties
+local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# Guía del MVP (no forma parte de la entrega)
+/AFTR*.pdf
