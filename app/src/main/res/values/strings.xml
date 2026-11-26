@@ -1,3 +1,96 @@
 <resources>
-    <string name="app_name">aftrEvents</string>
+    <string name="app_name">AFTR</string>
+
+    <!-- Barra inferior -->
+    <string name="tab_explorar">Explorar</string>
+    <string name="tab_entradas">Entradas</string>
+    <string name="tab_rrpp">RRPP</string>
+
+    <!-- Cartelera -->
+    <string name="cartelera_marca">AFTR</string>
+    <string name="cartelera_titulo">Eventos cerca de ti</string>
+    <string name="cartelera_vacia">Todavía no hay eventos. Pulsa + para crear uno.</string>
+    <string name="cd_crear_evento">Crear evento</string>
+
+    <!-- Textos con datos: %1$s = primer texto, %2$s = segundo, %1$.2f = número con 2 decimales -->
+    <string name="evento_fecha_lugar">%1$s · %2$s</string>
+    <string name="evento_horario">%1$s – %2$s</string>
+    <string name="precio_euros">%1$.2f €</string>
+    <string name="precio_desde">desde %1$.2f €</string>
+
+    <!-- Formulario -->
+    <string name="formulario_nuevo">Nuevo evento</string>
+    <string name="formulario_editar">Editar evento</string>
+    <string name="campo_nombre">Nombre del evento</string>
+    <string name="campo_descripcion">Descripción</string>
+    <string name="campo_fecha">Fecha (AAAA-MM-DD)</string>
+    <string name="campo_hora_inicio">Hora de inicio</string>
+    <string name="campo_hora_fin">Hora de fin</string>
+    <string name="campo_lugar">Lugar</string>
+    <string name="campo_line_up">Line-up (un artista por línea)</string>
+    <string name="campo_precio">Precio desde (€)</string>
+    <string name="campo_aforo">Aforo</string>
+    <string name="error_nombre">El nombre es obligatorio</string>
+    <string name="error_precio">Escribe un número, por ejemplo 15 o 12,50</string>
+    <string name="error_aforo">Escribe un número entero, por ejemplo 300</string>
+    <string name="check_mayores_18">Solo mayores de 18</string>
+    <string name="check_destacado">Evento destacado</string>
+    <string name="accion_guardar">Guardar</string>
+
+    <!-- Detalle -->
+    <string name="detalle_line_up">Line-up</string>
+    <string name="accion_comprar">Comprar (simulado)</string>
+    <string name="accion_borrar">Borrar</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="borrar_titulo">¿Borrar este evento?</string>
+    <string name="borrar_texto">También desaparecerá de Mis entradas. No se puede deshacer.</string>
+    <string name="evento_no_encontrado">Este evento ya no existe</string>
+    <string name="cd_volver">Volver</string>
+    <string name="cd_editar">Editar evento</string>
+    <string name="cd_borrar">Borrar evento</string>
+
+    <!-- RRPP -->
+    <string name="rrpp_titulo">Panel RRPP</string>
+    <string name="rrpp_proximamente">Aquí podrás dar de alta a tus RRPP con su comisión y marcar quién está activo.</string>
+
+    <!-- Mis entradas -->
+    <string name="entradas_titulo">Mis entradas</string>
+    <string name="entradas_vacia">Aún no tienes entradas. Compra una desde la ficha de un evento.</string>
+    <string name="entrada_codigo">Código: AFTR-%1$05d</string>
+    <plurals name="entradas_compradas">
+        <item quantity="one">%d entrada</item>
+        <item quantity="many">%d entradas</item>
+        <item quantity="other">%d entradas</item>
+    </plurals>
+
+    <!-- RRPP: organizador -->
+    <string name="rrpp_evento_titulo">RRPP del evento</string>
+    <string name="cd_gestionar_rrpp">Gestionar RRPP</string>
+    <string name="rrpp_alta_titulo">Añadir RRPP</string>
+    <string name="campo_nombre_rrpp">Nombre</string>
+    <string name="campo_apellido">Apellido</string>
+    <string name="campo_email">Email</string>
+    <string name="campo_telefono">Teléfono</string>
+    <string name="campo_comision">Comisión por entrada (€)</string>
+    <string name="accion_anadir">Añadir</string>
+    <string name="error_campos_rrpp">Rellena todos los campos</string>
+    <string name="error_email">Escribe un email válido</string>
+    <string name="error_email_duplicado">Ya hay un RRPP con ese email</string>
+    <string name="error_comision">Escribe un número, por ejemplo 2 o 1,50</string>
+    <string name="rrpp_vacio">Este evento aún no tiene RRPP.</string>
+    <string name="rrpp_ventas">%1$d vendidas · %2$.2f € de comisión</string>
+    <string name="check_activo">Activo</string>
+    <string name="accion_sumar_venta">+1 venta</string>
+
+    <!-- RRPP: acceso y panel -->
+    <string name="acceso_rrpp_titulo">Acceso RRPP</string>
+    <string name="acceso_rrpp_texto">Escribe el email y el teléfono con los que te dio de alta el organizador.</string>
+    <string name="accion_acceder">Acceder</string>
+    <string name="error_acceso_rrpp">No hay ningún RRPP con esos datos</string>
+    <string name="panel_rrpp_titulo">Hola, %1$s</string>
+    <string name="panel_enlace">Tu enlace personal</string>
+    <string name="panel_vendidas">Vendidas</string>
+    <string name="panel_comision">Tu comisión</string>
+    <string name="panel_inactivo">El organizador te ha desactivado en este evento.</string>
+    <string name="accion_salir">Salir</string>
 </resources>

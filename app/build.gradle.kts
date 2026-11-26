@@ -58,7 +58,7 @@ dependencies {
     // Room
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler) // ksp, NO implementation
+    ksp(libs.androidx.room.compiler)
 
     // Navegación y ViewModel en Compose
     implementation(libs.androidx.navigation.compose)
