@@ -31,8 +31,10 @@
     <string name="campo_precio">Precio desde (€)</string>
     <string name="campo_aforo">Aforo</string>
     <string name="error_nombre">El nombre es obligatorio</string>
-    <string name="error_precio">Escribe un número, por ejemplo 15 o 12,50</string>
-    <string name="error_aforo">Escribe un número entero, por ejemplo 300</string>
+    <string name="error_precio">Escribe un número igual o mayor que 0, por ejemplo 15 o 12,50</string>
+    <string name="error_aforo">Escribe un número entero mayor que 0, por ejemplo 300</string>
+    <string name="error_aforo_vendidas">El aforo no puede ser menor que las entradas ya vendidas</string>
+    <string name="error_tramo_defecto">El evento se guardó, pero no se pudo crear su tramo de entradas. Pulsa Guardar para reintentarlo.</string>
     <string name="check_mayores_18">Solo mayores de 18</string>
     <string name="check_destacado">Evento destacado</string>
     <string name="accion_guardar">Guardar</string>
@@ -44,6 +46,10 @@
     <string name="accion_cancelar">Cancelar</string>
     <string name="borrar_titulo">¿Borrar este evento?</string>
     <string name="borrar_texto">También desaparecerá de Mis entradas. No se puede deshacer.</string>
+    <string name="borrar_bloqueado_titulo">No se puede borrar</string>
+    <string name="borrar_bloqueado_texto">Este evento ya tiene entradas vendidas, así que no se puede borrar.</string>
+    <string name="accion_aceptar">Aceptar</string>
+    <string name="cargando">Cargando…</string>
     <string name="evento_no_encontrado">Este evento ya no existe</string>
     <string name="cd_volver">Volver</string>
     <string name="cd_editar">Editar evento</string>
@@ -76,6 +82,7 @@
     <string name="error_campos_rrpp">Rellena todos los campos</string>
     <string name="error_email">Escribe un email válido</string>
     <string name="error_email_duplicado">Ya hay un RRPP con ese email</string>
+    <string name="error_telefono">Escribe un teléfono válido (9 a 15 dígitos)</string>
     <string name="error_comision">Escribe un número, por ejemplo 2 o 1,50</string>
     <string name="rrpp_vacio">Este evento aún no tiene RRPP.</string>
     <string name="rrpp_ventas">%1$d vendidas · %2$.2f € de comisión</string>

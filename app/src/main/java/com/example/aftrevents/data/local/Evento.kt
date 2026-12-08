@@ -18,8 +18,8 @@ data class Evento(
     val aforo: Int,
     val entradasCompradas: Int,
     val imagen: String,
-    val soloMayores18: Boolean = true,   // Checkbox del formulario
-    val destacado: Boolean = false       // Checkbox del formulario
+    val soloMayores18: Boolean = true,  
+    val destacado: Boolean = false
 ) {
     fun artistas(): List<String> =
         lineUp.lines().map { it.trim() }.filter { it.isNotEmpty() }
@@ -27,10 +27,5 @@ data class Evento(
     fun entradasRestantes(): Int = aforo - entradasCompradas
 
     fun estaAgotado(): Boolean = entradasRestantes() <= 0
-
-    fun conEntradaComprada(): Evento {
-        check(!estaAgotado()) { "No quedan entradas" }
-        return copy(entradasCompradas = entradasCompradas + 1)
-    }
 }
 

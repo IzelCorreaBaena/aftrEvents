@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="organizador_titulo_crear">Crea el PIN de organizador</string>
+    <string name="organizador_texto_crear">Protege la gestión de eventos, RRPP y tramos. Elige un PIN de 4 a 8 dígitos y guárdalo bien: no se puede recuperar.</string>
+    <string name="organizador_titulo_verificar">Zona de organizador</string>
+    <string name="organizador_texto_verificar">Introduce el PIN de organizador para continuar.</string>
+    <string name="organizador_campo_pin">PIN</string>
+    <string name="organizador_campo_confirmar">Repite el PIN</string>
+    <string name="organizador_campo_actual">PIN actual</string>
+    <string name="organizador_campo_nuevo">PIN nuevo</string>
+    <string name="organizador_entrar">Desbloquear</string>
+    <string name="organizador_crear">Guardar PIN</string>
+    <string name="organizador_error_formato">El PIN debe tener entre 4 y 8 dígitos.</string>
+    <string name="organizador_error_no_coinciden">Los PIN no coinciden.</string>
+    <plurals name="organizador_error_incorrecto">
+        <item quantity="one">PIN incorrecto. Te queda %1$d intento antes del bloqueo.</item>
+        <item quantity="other">PIN incorrecto. Te quedan %1$d intentos antes del bloqueo.</item>
+    </plurals>
+    <string name="organizador_error_bloqueado">Demasiados intentos. Espera %1$d s para volver a intentarlo.</string>
+    <string name="organizador_error_ya_existe">Ya hay un PIN configurado.</string>
+    <string name="organizador_bloquear">Bloquear gestión</string>
+    <string name="organizador_cambiar_pin">Cambiar PIN</string>
+    <string name="organizador_pin_cambiado">PIN cambiado.</string>
+    <string name="organizador_desbloqueado">Gestión desbloqueada</string>
+</resources>

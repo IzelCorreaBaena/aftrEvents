@@ -1,0 +1,40 @@
+<resources>
+    <!-- Detalle: tramos y botón de compra -->
+    <string name="detalle_tramos">Entradas</string>
+    <string name="detalle_comprar">Comprar entradas</string>
+    <string name="detalle_agotado">AGOTADO</string>
+    <string name="detalle_sin_tramos">Aún no hay entradas a la venta</string>
+    <string name="tramo_activo">A la venta</string>
+    <string name="tramo_restantes">Quedan %1$d</string>
+    <string name="tramo_proximo">Próximamente</string>
+    <string name="detalle_precio_actual">%1$.2f €</string>
+
+    <!-- Compra -->
+    <string name="compra_titulo">Comprar entradas</string>
+    <string name="compra_cantidad">Cantidad</string>
+    <string name="compra_cantidad_ayuda">Máximo %1$d por compra</string>
+    <string name="compra_total">Total: %1$.2f €</string>
+    <string name="compra_entrada_n">Entrada %1$d</string>
+    <string name="compra_campo_nombre">Nombre</string>
+    <string name="compra_campo_apellidos">Apellidos</string>
+    <string name="compra_campo_documento">DNI / NIE</string>
+    <string name="compra_campo_email">Email</string>
+    <string name="compra_error_nombre">El nombre es obligatorio</string>
+    <string name="compra_error_apellidos">Los apellidos son obligatorios</string>
+    <string name="compra_error_documento">DNI o NIE no válido (letra incorrecta)</string>
+    <string name="compra_error_email">Escribe un email válido</string>
+    <string name="compra_error_documento_repetido">Este documento está repetido en otra entrada de la compra</string>
+    <string name="compra_aviso_tramo_cambiado">El tramo de entradas ha cambiado: revisa el precio antes de confirmar.</string>
+    <string name="compra_confirmar">Confirmar compra</string>
+    <string name="compra_procesando">Procesando…</string>
+    <string name="cd_cantidad_menos">Una entrada menos</string>
+    <string name="cd_cantidad_mas">Una entrada más</string>
+    <string name="compra_error_cantidad">La cantidad debe estar entre 1 y %1$d</string>
+    <string name="compra_error_sin_stock">Solo quedan %1$d entradas en este tramo</string>
+    <string name="compra_error_tramo_agotado">Este tramo ya no está disponible</string>
+    <string name="compra_error_datos">Revisa los datos marcados en rojo</string>
+    <string name="compra_error_evento">Este evento ya no existe</string>
+    <string name="compra_error_desconocido">No se pudo completar la compra. Inténtalo de nuevo.</string>
+    <string name="compra_sin_tramo">No hay entradas disponibles para este evento</string>
+    <string name="compra_tramo_info">%1$s · %2$.2f € · quedan %3$d</string>
+</resources>

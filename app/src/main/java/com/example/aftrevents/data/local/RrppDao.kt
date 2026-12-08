@@ -26,4 +26,16 @@ interface RrppDao {
 
     @Query("SELECT * FROM rrpp WHERE email = :email")
     suspend fun obtenerPorEmail(email: String): Rrpp?
+
+    @Query("SELECT * FROM rrpp WHERE id = :id")
+    suspend fun obtenerSuspend(id: Long): Rrpp?
+
+    /** Suma ventas de forma atómica; solo si el RRPP está activo. Devuelve filas afectadas. */
+    @Query("UPDATE rrpp SET entradasVendidas = entradasVendidas + :n WHERE id = :id AND activo = 1")
+    suspend fun sumarVentas(id: Long, n: Int): Int
+
+    /** Cambia solo el flag activo (no pisa entradasVendidas). */
+    @Query("UPDATE rrpp SET activo = :activo WHERE id = :id")
+    suspend fun fijarActivo(id: Long, activo: Boolean): Int
+
 }

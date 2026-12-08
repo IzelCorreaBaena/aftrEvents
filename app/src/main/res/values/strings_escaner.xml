@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="escaner_titulo">Escanear entradas</string>
+    <string name="escaner_permiso_titulo">Se necesita la cámara</string>
+    <string name="escaner_permiso_explicacion">La cámara se usa únicamente para leer el código QR de las entradas. No se guardan fotos ni vídeo.</string>
+    <string name="escaner_permiso_denegado">Has denegado el permiso de cámara. Puedes activarlo en los ajustes de la app o introducir el código a mano.</string>
+    <string name="escaner_conceder">Conceder permiso</string>
+    <string name="escaner_ajustes">Abrir ajustes</string>
+    <string name="escaner_apuntar">Apunta al código QR de la entrada</string>
+    <string name="escaner_validando">Validando…</string>
+    <string name="escaner_camara_error">No se pudo iniciar la cámara. Usa la entrada manual.</string>
+    <string name="escaner_manual_etiqueta">Código de la entrada</string>
+    <string name="escaner_manual_validar">Validar código</string>
+    <string name="escaner_manual_titulo">Entrada manual</string>
+    <string name="escaner_siguiente">Escanear siguiente</string>
+    <string name="escaner_valida">ENTRADA VÁLIDA</string>
+    <string name="escaner_valida_detalle">%1$s\nTramo: %2$s</string>
+    <string name="escaner_valida_sin_tramo">%1$s</string>
+    <string name="escaner_usada">YA USADA</string>
+    <string name="escaner_usada_detalle">Validada el %1$s</string>
+    <string name="escaner_no_existe">NO EXISTE</string>
+    <string name="escaner_no_existe_detalle">El código no corresponde a ninguna entrada.</string>
+    <string name="escaner_otro_evento">OTRO EVENTO</string>
+    <string name="escaner_otro_evento_detalle">La entrada es de un evento distinto.</string>
+    <string name="escaner_no_autorizado">NO AUTORIZADO</string>
+    <string name="escaner_no_autorizado_detalle">Tu acceso RRPP está inactivo o no pertenece a este evento.</string>
+    <string name="escaner_error">Error al validar. Inténtalo de nuevo.</string>
+</resources>

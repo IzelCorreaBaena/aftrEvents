@@ -34,16 +34,11 @@ fun EventoCard(evento: Evento, onClick: () -> Unit, modifier: Modifier = Modifie
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     ) {
         Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            // Miniatura del cartel: las 4 primeras letras del nombre
-            Box(
-                modifier = Modifier
-                    .size(60.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(evento.nombre.take(4).uppercase(), style = MaterialTheme.typography.labelSmall)
-            }
+            CartelImagen(
+                ruta = evento.imagen,
+                nombreEvento = evento.nombre,
+                modifier = Modifier.size(60.dp).clip(RoundedCornerShape(12.dp))
+            )
             Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(
                     text = evento.nombre,

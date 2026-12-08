@@ -1,7 +1,17 @@
 package com.example.aftrevents.ui.formulario
 
 import androidx.annotation.StringRes
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
+import com.example.aftrevents.ui.components.CartelImagen
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +28,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,8 +55,10 @@ fun FormularioScreen(
     onTerminar: () -> Unit
 ) {
     val app = LocalContext.current.applicationContext as AftrApplication
-    val vm: FormularioViewModel = viewModel(factory = FormularioViewModel.factory(app.repository, eventoId))
+    val vm: FormularioViewModel = viewModel(factory = FormularioViewModel.factory(app.repository, app.tramoRepository, app.imagenStorage, eventoId))
     val ui by vm.ui.collectAsStateWithLifecycle()
+
+    LaunchedEffect(ui.guardado) { if (ui.guardado) onTerminar() }
 
     val titulo = if (eventoId == null) R.string.formulario_nuevo else R.string.formulario_editar
 
@@ -60,7 +75,11 @@ fun FormularioScreen(
                 Text(stringResource(titulo), style = MaterialTheme.typography.titleLarge)
             }
 
-            Column(
+            if (ui.cargando) {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            } else Column(
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
@@ -80,6 +99,43 @@ fun FormularioScreen(
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
+                // Cartel: Photo Picker (sin permisos de almacenamiento)
+                val selector = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) {
+                    vm.onCartelElegido(it)
+                }
+                val tieneCartel = ui.imagenNueva != null || ui.imagen.isNotBlank()
+                Text(stringResource(R.string.cartel_titulo), style = MaterialTheme.typography.titleMedium)
+                val formaCartel = Modifier.size(120.dp).clip(RoundedCornerShape(12.dp))
+                if (ui.imagenNueva != null) {
+                    AsyncImage(
+                        model = ui.imagenNueva,
+                        contentDescription = ui.nombre,
+                        modifier = formaCartel,
+                        contentScale = ContentScale.Crop
+                    )
+                } else {
+                    CartelImagen(ui.imagen, ui.nombre, formaCartel)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedButton(onClick = {
+                        selector.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    }) {
+                        Text(stringResource(if (tieneCartel) R.string.cartel_cambiar else R.string.cartel_elegir))
+                    }
+                    if (tieneCartel) {
+                        OutlinedButton(onClick = vm::onQuitarCartel) {
+                            Text(stringResource(R.string.cartel_quitar))
+                        }
+                    }
+                }
+                if (ui.errorImagen) {
+                    Text(
+                        stringResource(R.string.cartel_error_guardar),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+
                 Campo(ui.fecha, vm::onFechaChange, R.string.campo_fecha)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Campo(ui.horaInicio, vm::onHoraInicioChange, R.string.campo_hora_inicio, Modifier.weight(1f))
@@ -96,7 +152,8 @@ fun FormularioScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                // Con tramos, precio y aforo se gestionan en Tramos
+                if (!ui.tieneTramos) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Campo(
                         valor = ui.precio,
                         onCambio = vm::onPrecioChange,
@@ -109,7 +166,11 @@ fun FormularioScreen(
                         valor = ui.aforo,
                         onCambio = vm::onAforoChange,
                         etiqueta = R.string.campo_aforo,
-                        error = if (ui.errorAforo) R.string.error_aforo else null,
+                        error = when {
+                            ui.errorAforo -> R.string.error_aforo
+                            ui.errorAforoBajo -> R.string.error_aforo_vendidas
+                            else -> null
+                        },
                         teclado = KeyboardType.Number,
                         modifier = Modifier.weight(1f)
                     )
@@ -126,8 +187,16 @@ fun FormularioScreen(
                     onCambio = vm::onDestacadoChange
                 )
 
+                if (ui.errorTramo) {
+                    Text(
+                        stringResource(R.string.error_tramo_defecto),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+
                 Button(
-                    onClick = { vm.guardar(alTerminar = onTerminar) },
+                    onClick = { vm.guardar() },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(stringResource(R.string.accion_guardar))

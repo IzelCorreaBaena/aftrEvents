@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -35,13 +36,15 @@ fun AccesoRrppScreen(alEntrar: (Long) -> Unit) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
 
+    LaunchedEffect(ui.rrppId) { ui.rrppId?.let(alEntrar) }
+
     AccesoRrppContent(
         ui = ui,
         onEmailChange = vm::onEmailChange,
         onTelefonoChange = vm::onTelefonoChange,
         onAcceder = {
             focusManager.clearFocus()          // cierra el teclado
-            vm.acceder(alEntrar)
+            vm.acceder()
         }
     )
 }
@@ -99,7 +102,7 @@ fun AccesoRrppContent(
 
         Button(
             onClick = onAcceder,
-            enabled = ui.email.isNotBlank() && ui.telefono.isNotBlank(),
+            enabled = ui.email.isNotBlank() && ui.telefono.isNotBlank() && !ui.entrando,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp)

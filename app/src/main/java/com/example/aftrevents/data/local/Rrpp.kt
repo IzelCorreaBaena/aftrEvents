@@ -44,5 +44,6 @@ data class Rrpp(
     companion object {
         fun normalizarEmail(email: String): String = email.trim().lowercase()
         fun normalizarTelefono(telefono: String): String = telefono.filter { it.isDigit() }
+        fun esTelefonoValido(telefono: String): Boolean = normalizarTelefono(telefono).length in 9..15
     }
 }

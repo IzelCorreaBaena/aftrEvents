@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mis_entradas_asistente">%1$s %2$s</string>
+    <string name="mis_entradas_tramo">Tramo: %1$s</string>
+    <string name="mis_entradas_estado_valida">Válida</string>
+    <string name="mis_entradas_estado_usada">Entrada usada</string>
+    <string name="mis_entradas_validada_el">Validada el %1$s</string>
+    <string name="mis_entradas_codigo">Código: %1$s…</string>
+    <string name="mis_entradas_qr_desc">Código QR de la entrada %1$s</string>
+    <string name="mis_entradas_mostrar_qr">Toca para mostrar el QR</string>
+    <string name="mis_entradas_ocultar_qr">Toca para ocultar el QR</string>
+    <string name="mis_entradas_ver_evento">Ver evento</string>
+</resources>

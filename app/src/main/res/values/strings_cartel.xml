@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cartel_titulo">Cartel</string>
+    <string name="cartel_elegir">Elegir cartel</string>
+    <string name="cartel_cambiar">Cambiar cartel</string>
+    <string name="cartel_quitar">Quitar cartel</string>
+    <string name="cartel_error_guardar">No se pudo guardar el cartel. Inténtalo de nuevo.</string>
+</resources>

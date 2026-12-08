@@ -64,4 +64,21 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+
+    // Imagenes (Coil 3)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+
+    // Escaner QR: CameraX + ML Kit
+    implementation(libs.camerax.core)
+    implementation(libs.camerax.camera2)
+    implementation(libs.camerax.lifecycle)
+    implementation(libs.camerax.view)
+    implementation(libs.mlkit.barcode)
+
+    // Generacion de QR en local
+    implementation(libs.zxing.core)
+
+    // Tests
+    testImplementation(libs.kotlinx.coroutines.test)
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tramos_titulo">Tramos de entradas</string>
+    <string name="tramos_vacio">Este evento aún no tiene tramos.</string>
+    <string name="tramos_agotado">Agotado</string>
+    <string name="tramos_activo">Activo</string>
+    <string name="tramos_vendidas">%1$d / %2$d vendidas</string>
+    <string name="tramos_precio">%1$s €</string>
+    <string name="tramos_nuevo">Nuevo tramo</string>
+    <string name="tramos_campo_nombre">Nombre</string>
+    <string name="tramos_campo_precio">Precio (€)</string>
+    <string name="tramos_campo_cantidad">Cantidad</string>
+    <string name="tramos_error_nombre">El nombre es obligatorio</string>
+    <string name="tramos_error_precio">Introduce un precio válido (0 o más)</string>
+    <string name="tramos_error_cantidad">La cantidad debe ser un entero de 1 o más</string>
+    <string name="tramos_error_guardar">No se pudo crear el tramo</string>
+    <string name="tramos_cd_borrar">Borrar tramo</string>
+    <string name="tramos_borrar_titulo">Borrar tramo</string>
+    <string name="tramos_borrar_mensaje">¿Borrar el tramo \"%1$s\"?</string>
+    <string name="tramos_no_borrable">No se puede borrar \"%1$s\": ya tiene entradas vendidas.</string>
+</resources>

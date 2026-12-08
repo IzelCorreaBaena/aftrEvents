@@ -2,7 +2,6 @@ package com.example.aftrevents.ui.detalle
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +16,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -27,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,63 +45,97 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.aftrevents.AftrApplication
 import com.example.aftrevents.data.local.Evento
+import com.example.aftrevents.data.local.Tramo
 import com.example.aftrevents.R
+import com.example.aftrevents.ui.components.CartelImagen
+import com.example.aftrevents.ui.organizador.rememberPuertaOrganizador
 import com.example.aftrevents.ui.theme.AftrEventsTheme
 
 @Composable
 fun DetalleScreen(
     eventoId: Long,
     onVolver: () -> Unit,
-    onEditar: () -> Unit
+    onEditar: () -> Unit,
+    onComprar: () -> Unit,
+    onGestionarRrpp: () -> Unit
 ) {
     val app = LocalContext.current.applicationContext as AftrApplication
-    val vm: DetalleViewModel = viewModel(factory = DetalleViewModel.factory(app.repository, eventoId))
+    val vm: DetalleViewModel = viewModel(
+        factory = DetalleViewModel.factory(app.repository, app.tramoRepository, app.imagenStorage, eventoId)
+    )
     val evento by vm.evento.collectAsStateWithLifecycle()
+    val tramos by vm.tramos.collectAsStateWithLifecycle()
+    val cargando by vm.cargando.collectAsStateWithLifecycle()
+    val acciones by vm.estadoAcciones.collectAsStateWithLifecycle()
+
+    LaunchedEffect(acciones.borrado) { if (acciones.borrado) onVolver() }
+    // Borrar es gestión: pide el PIN de organizador si la sesión no está abierta
+    val puerta = rememberPuertaOrganizador()
 
     DetalleContent(
         evento = evento,
+        tramos = tramos,
         onVolver = onVolver,
         onEditar = onEditar,
-        onComprar = vm::comprar,
-        onBorrar = { vm.borrar(alTerminar = onVolver) }
+        onComprar = onComprar,
+        onGestionarRrpp = onGestionarRrpp,
+        onBorrar = { puerta.ejecutar { vm.borrar() } },
+        cargando = cargando,
+        errorConEntradas = acciones.errorConEntradas,
+        onDescartarError = { vm.descartarError() }
     )
 }
 
 @Composable
 fun DetalleContent(
     evento: Evento?,
+    tramos: List<Tramo>,
     onVolver: () -> Unit,
     onEditar: () -> Unit,
     onComprar: () -> Unit,
-    onBorrar: () -> Unit
+    onGestionarRrpp: () -> Unit,
+    onBorrar: () -> Unit,
+    cargando: Boolean = false,
+    errorConEntradas: Boolean = false,
+    onDescartarError: () -> Unit = {}
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        DetalleCuerpo(evento, onVolver, onEditar, onComprar, onBorrar)
+        DetalleCuerpo(evento, tramos, onVolver, onEditar, onComprar, onGestionarRrpp, onBorrar, cargando, errorConEntradas, onDescartarError)
     }
 }
 
 @Composable
 private fun DetalleCuerpo(
     evento: Evento?,
+    tramos: List<Tramo>,
     onVolver: () -> Unit,
     onEditar: () -> Unit,
     onComprar: () -> Unit,
-    onBorrar: () -> Unit
+    onGestionarRrpp: () -> Unit,
+    onBorrar: () -> Unit,
+    cargando: Boolean,
+    errorConEntradas: Boolean,
+    onDescartarError: () -> Unit
 ) {
     // Estado de la propia pantalla (si el diálogo está abierto), no de los datos
     var confirmarBorrado by remember { mutableStateOf(false) }
 
     val e = evento
     if (e == null) {
-        // Evento borrado o id que no existe
+        // Cargando (primera emisión de Room) o evento borrado / id inexistente
         Box(Modifier.fillMaxSize().padding(20.dp), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.evento_no_encontrado))
+            if (cargando) CircularProgressIndicator()
+            else Text(stringResource(R.string.evento_no_encontrado))
         }
         return
     }
 
+    // Tramo activo: el primero (por orden) con stock
+    val activo = tramos.firstOrNull { !it.agotado() }
+    val todoAgotado = tramos.isNotEmpty() && activo == null
+
     Column(modifier = Modifier.fillMaxSize()) {
-        // Barra superior: volver, editar y borrar
+        // Barra superior: volver, RRPP, editar y borrar
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -109,6 +144,9 @@ private fun DetalleCuerpo(
                 Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.cd_volver))
             }
             Spacer(Modifier.weight(1f))
+            IconButton(onClick = onGestionarRrpp) {
+                Icon(painterResource(R.drawable.ic_rrpp), stringResource(R.string.cd_gestionar_rrpp))
+            }
             IconButton(onClick = onEditar) {
                 Icon(painterResource(R.drawable.ic_edit), stringResource(R.string.cd_editar))
             }
@@ -129,21 +167,14 @@ private fun DetalleCuerpo(
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Cartel
-            Box(
+            CartelImagen(
+                ruta = e.imagen,
+                nombreEvento = e.nombre,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp)
                     .clip(RoundedCornerShape(20.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = e.nombre.take(4).uppercase(),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
+            )
 
             Text(e.nombre, style = MaterialTheme.typography.headlineSmall)
 
@@ -185,6 +216,8 @@ private fun DetalleCuerpo(
                 }
             }
 
+            SeccionTramos(tramos, activo)
+
             if (e.entradasCompradas > 0) {
                 Text(
                     text = pluralStringResource(R.plurals.entradas_compradas, e.entradasCompradas, e.entradasCompradas),
@@ -194,21 +227,38 @@ private fun DetalleCuerpo(
             }
         }
 
-        // Pie: precio + comprar
+        // Pie: precio del tramo activo + comprar
         HorizontalDivider(color = MaterialTheme.colorScheme.outline)
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(R.string.precio_desde, e.precioDesde),
+                text = when {
+                    activo != null -> stringResource(R.string.precio_euros, activo.precio)
+                    todoAgotado -> stringResource(R.string.detalle_agotado)
+                    else -> stringResource(R.string.detalle_sin_tramos)
+                },
                 style = MaterialTheme.typography.titleLarge,
+                color = if (activo == null) MaterialTheme.colorScheme.error
+                else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
-            Button(onClick = onComprar) {
-                Text(stringResource(R.string.accion_comprar))
+            Button(onClick = onComprar, enabled = activo != null) {
+                Text(stringResource(if (todoAgotado) R.string.detalle_agotado else R.string.detalle_comprar))
             }
         }
+    }
+
+    if (errorConEntradas) {
+        AlertDialog(
+            onDismissRequest = onDescartarError,
+            title = { Text(stringResource(R.string.borrar_bloqueado_titulo)) },
+            text = { Text(stringResource(R.string.borrar_bloqueado_texto)) },
+            confirmButton = {
+                TextButton(onClick = onDescartarError) { Text(stringResource(R.string.accion_aceptar)) }
+            }
+        )
     }
 
     if (confirmarBorrado) {
@@ -230,6 +280,54 @@ private fun DetalleCuerpo(
                 }
             }
         )
+    }
+}
+
+// Lista de tramos: precio, restantes y estado
+@Composable
+private fun SeccionTramos(tramos: List<Tramo>, activo: Tramo?) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = stringResource(R.string.detalle_tramos),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+            if (tramos.isEmpty()) {
+                Text(
+                    stringResource(R.string.detalle_sin_tramos),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            tramos.forEach { t ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(t.nombre, style = MaterialTheme.typography.bodyLarge)
+                        val estado = when {
+                            t.agotado() -> stringResource(R.string.detalle_agotado)
+                            t.id == activo?.id -> stringResource(R.string.tramo_activo) + " · " +
+                                stringResource(R.string.tramo_restantes, t.restantes())
+                            else -> stringResource(R.string.tramo_proximo)
+                        }
+                        Text(
+                            estado,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = if (t.agotado()) MaterialTheme.colorScheme.error
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(
+                        stringResource(R.string.precio_euros, t.precio),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -265,7 +363,11 @@ private fun DetallePreview() {
                 entradasCompradas = 2,
                 imagen = ""
             ),
-            onVolver = {}, onEditar = {}, onComprar = {}, onBorrar = {}
+            tramos = listOf(
+                Tramo(id = 1, eventoId = 1, nombre = "Early bird", precio = 15.0, cantidad = 100, vendidas = 100, orden = 1),
+                Tramo(id = 2, eventoId = 1, nombre = "General", precio = 20.0, cantidad = 200, vendidas = 2, orden = 2)
+            ),
+            onVolver = {}, onEditar = {}, onComprar = {}, onGestionarRrpp = {}, onBorrar = {}
         )
     }
 }

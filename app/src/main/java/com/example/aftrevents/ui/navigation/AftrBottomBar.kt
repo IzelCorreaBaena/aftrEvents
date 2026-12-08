@@ -17,10 +17,18 @@ fun AftrBottomBar(navController: NavHostController, rutaActual: String?) {
             NavigationBarItem(
                 selected = rutaActual == item.pantalla.ruta,
                 onClick = {
-                    navController.navigate(item.pantalla.ruta) {
-                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
+                    val inicio = navController.graph.findStartDestination()
+                    if (item.pantalla.ruta == inicio.route) {
+                        // La pestaña inicial es la raíz de la pila: basta con volver a ella.
+                        // Con restoreState podía restaurar la pila guardada de otra pestaña
+                        // (p. ej. tras comprar, "Explorar" volvía a abrir "Entradas").
+                        navController.popBackStack(inicio.id, inclusive = false)
+                    } else {
+                        navController.navigate(item.pantalla.ruta) {
+                            popUpTo(inicio.id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 },
                 icon = { Icon(painterResource(item.icono), contentDescription

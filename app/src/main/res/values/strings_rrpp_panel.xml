@@ -1,0 +1,30 @@
+<resources>
+    <!-- Pestaña RRPP -->
+    <string name="rrpp_tab_intro">Entra como RRPP o gestiona los RRPP de uno de tus eventos.</string>
+    <string name="rrpp_tab_acceso">Acceso RRPP</string>
+    <string name="rrpp_tab_eventos">Gestionar RRPP por evento</string>
+    <string name="rrpp_tab_sin_eventos">Todavía no hay eventos. Crea uno desde Explorar.</string>
+    <string name="rrpp_tab_gestionar">Gestionar RRPP</string>
+
+    <!-- Gestión por evento -->
+    <string name="rrpp_evento_tramos">Gestionar tramos</string>
+    <string name="rrpp_codigo_enlace">Código %1$s · %2$s</string>
+    <string name="rrpp_inactivo_etiqueta">Inactivo</string>
+    <string name="cd_eliminar_rrpp">Eliminar RRPP</string>
+    <string name="rrpp_eliminar_titulo">¿Eliminar a %1$s?</string>
+    <string name="rrpp_eliminar_texto">Dejará de poder acceder y validar entradas. Las entradas ya vendidas se conservan.</string>
+    <string name="accion_eliminar">Eliminar</string>
+
+    <!-- Panel del RRPP -->
+    <string name="panel_evento">Evento</string>
+    <string name="panel_codigo">Tu código</string>
+    <string name="panel_estado">Estado</string>
+    <string name="panel_estado_activo">Activo</string>
+    <string name="panel_estado_inactivo">Inactivo</string>
+    <string name="panel_validadas">Entradas validadas</string>
+    <string name="panel_validadas_valor">%1$d de %2$d</string>
+    <string name="panel_escanear">Escanear entradas</string>
+    <string name="panel_tramos">Gestionar tramos</string>
+    <string name="panel_no_existe">Este RRPP ya no existe.</string>
+    <string name="panel_evento_no_existe">El evento de este RRPP ya no existe.</string>
+</resources>
